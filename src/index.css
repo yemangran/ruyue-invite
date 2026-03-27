@@ -1,0 +1,56 @@
+:root {
+  --c-bg: #0a0a0a;
+  --c-surface: #111111;
+  --c-red: #ff0050;
+  --c-red-glow: rgba(255, 0, 80, 0.6);
+  --c-cyan: #00ffcc;
+  --c-cyan-glow: rgba(0, 255, 204, 0.4);
+  --c-white: #e0e0e0;
+  --c-gray: #888888;
+  --c-dim: #333333;
+  --ff-main: 'Noto Sans SC', sans-serif;
+  --ff-title: 'Noto Serif JP', serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--c-bg);
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--ff-main);
+  color: var(--c-white);
+  background: var(--c-bg);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--c-dim);
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--c-red);
+  color: var(--c-white);
+}

@@ -1,0 +1,120 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 24px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 0, 80, 0.08) 0%, transparent 60%),
+    var(--c-bg);
+  overflow: hidden;
+}
+
+.hero__vignette {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 40%, var(--c-bg) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero.visible .hero__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.hero__title-main {
+  font-family: var(--ff-title);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: var(--c-red);
+  text-shadow:
+    0 0 20px var(--c-red-glow),
+    0 0 40px rgba(255, 0, 80, 0.3);
+  letter-spacing: 4px;
+}
+
+.hero__title-sub {
+  font-family: var(--ff-title);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  color: var(--c-white);
+  letter-spacing: 12px;
+  opacity: 0.9;
+}
+
+.hero__divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--c-cyan), transparent);
+  margin: 0 auto 24px;
+}
+
+.hero__tagline {
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: var(--c-gray);
+  letter-spacing: 2px;
+}
+
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+  opacity: 0;
+  animation: fade-in-up 1s 1.5s forwards;
+}
+
+.hero__scroll-hint span {
+  font-size: 0.7rem;
+  color: var(--c-dim);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.hero__scroll-arrow {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(to bottom, var(--c-cyan), transparent);
+  animation: scroll-pulse 2s infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes scroll-pulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.2); }
+}

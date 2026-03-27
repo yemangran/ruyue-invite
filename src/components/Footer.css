@@ -1,0 +1,70 @@
+.footer {
+  padding: 60px 24px 40px;
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-dim);
+}
+
+.footer__content {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.footer.visible .footer__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer__warning {
+  font-size: 0.75rem;
+  color: var(--c-red);
+  margin-bottom: 32px;
+  padding: 12px;
+  border: 1px solid rgba(255, 0, 80, 0.3);
+  border-radius: 4px;
+  background: rgba(255, 0, 80, 0.05);
+  line-height: 1.6;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.footer__contact-label {
+  font-size: 0.7rem;
+  color: var(--c-cyan);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-family: monospace;
+}
+
+.footer__contact-value {
+  font-size: 1.1rem;
+  color: var(--c-white);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.footer__divider {
+  width: 40px;
+  height: 1px;
+  background: var(--c-dim);
+  margin: 0 auto 24px;
+}
+
+.footer__copy {
+  font-size: 0.7rem;
+  color: var(--c-gray);
+  margin-bottom: 4px;
+}
+
+.footer__note {
+  font-size: 0.65rem;
+  color: var(--c-dim);
+}
